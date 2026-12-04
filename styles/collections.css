@@ -1,0 +1,52 @@
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--gap-grid-row) var(--gap-grid);
+}
+.mosaic .pic {
+  aspect-ratio: 4 / 5;
+}
+.mosaic li:nth-child(3n + 2) {
+  padding-top: var(--s-8);
+}
+.mosaic li:nth-child(3n + 2) .pic {
+  aspect-ratio: 1;
+}
+.mosaic h2,
+.mosaic h3 {
+  margin-block: 16px 4px;
+  font-size: var(--t-h3);
+}
+.mosaic p {
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+.mosaic a:hover :is(h2, h3) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.mosaic-page {
+  padding-bottom: var(--space-section);
+}
+@media (max-width: 700px) {
+  .mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6) var(--s-3);
+  }
+  .mosaic li:nth-child(3n + 2) {
+    padding-top: 0;
+  }
+  .mosaic li:nth-child(3n + 2) .pic {
+    aspect-ratio: 4 / 5;
+  }
+  .mosaic h2,
+  .mosaic h3 {
+    font-size: var(--t-h4);
+  }
+  .mosaic p {
+    display: none;
+  }
+}
