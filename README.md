@@ -41,7 +41,7 @@ Text in `[square brackets]` shows highlighted on the site as information still t
 
 ## Adding your real products
 
-1. In **Store settings**, upload your logo. It replaces the demo logo.
+1. The Candle Craftsman logo is already in place. To replace it, upload another in **Store settings**.
 2. In **Products**, edit or add each product, upload its photographs and fill in the details.
    Anything left empty shows as "To be confirmed".
 3. Untick **Demo entry** once a product is real. Only real products go into the sitemap and
@@ -90,7 +90,7 @@ The sign-in attempt limit is held in memory; add rate limiting at the host or pr
 ## Other
 
 - `/brand` is the brand book, in the store's colours and typefaces. The store does not link to
-  it. `npm run brand` regenerates `brand-kit/` and `public/brand/` (the logo there is a demo).
+  it. `npm run logo` remakes the logo files, tab icon and share image from `brand-assets/logo/`.
   The PDF in `brand-kit/` is `/brand` saved with its "Print or save as PDF" button; export it
   again after changing the page.
 - Earlier versions are saved in `../candle-craftsman-v1-editorial` and `../candle-craftsman-v2-store`.

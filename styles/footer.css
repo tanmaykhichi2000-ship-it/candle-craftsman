@@ -9,11 +9,17 @@
   gap: 40px 24px;
   padding-block: var(--space-block) var(--s-7);
 }
-.footer .brandmark__mark {
-  color: var(--cream);
+.footer .brandmark--full {
+  width: 200px;
+  margin-bottom: 8px;
+  height: auto;
 }
+/* a logo uploaded in Store settings may be dark, so it gets a light panel */
 .footer .brandmark--image {
-  padding: 8px;
+  max-width: 240px;
+  max-height: 160px;
+  padding: 24px 32px;
+  border-radius: var(--radius);
   background: var(--ivory);
 }
 .footer__brand {
@@ -56,17 +62,6 @@
 .footer a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.footer__word {
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  color: #3a2e24;
-  font-family: var(--f-display), Georgia, serif;
-  font-size: min(13.6vw, 13rem);
-  line-height: 0.8;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  user-select: none;
 }
 .footer__base {
   display: flex;

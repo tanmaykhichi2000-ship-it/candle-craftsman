@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
     title: product.seoTitle || product.name,
     description: product.seoDescription || product.short || fallback,
     alternates: { canonical: `/products/${product.slug}` },
-    openGraph: product.images[0] ? { images: [product.images[0]] } : undefined,
+    ...(product.images[0] && { openGraph: { images: [product.images[0]] } }),
   };
 }
 

@@ -7,6 +7,8 @@ export default async function AdminLogin({ searchParams }: { searchParams: Promi
   const { error } = await searchParams;
   return (
     <div className="admin__login">
+      {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
+      <img src="/brand/logo.webp" width={200} height={99} alt="Candle Craftsman" />
       <h1>Store admin</h1>
       {adminConfigured() ? (
         <form action={adminLogin}>

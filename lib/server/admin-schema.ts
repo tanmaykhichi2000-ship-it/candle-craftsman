@@ -69,7 +69,7 @@ export const KINDS: Record<string, Kind> = {
     label: "Pages",
     singular: "page",
     title: "title",
-    fields: [f("title", "Title"), slug, f("intro", "Introduction", "textarea"), f("image", "Image", "image", { help: IMAGE_HELP }), f("sections", "Sections", "sections", { help: "Start each section with ## Heading, then its text." }), f("seoDescription", "Search engine description", "textarea")],
+    fields: [f("title", "Title"), slug, f("intro", "Introduction", "textarea"), f("image", "Image", "image", { help: IMAGE_HELP }), f("sections", "Sections", "sections", { help: "Start each section with ## Heading, then its text. {email}, {phone}, {address} and {shipping rates} are filled in from Store settings." }), f("seoDescription", "Search engine description", "textarea")],
   },
   post: {
     label: "Journal",
@@ -115,7 +115,7 @@ export const KINDS: Record<string, Kind> = {
     title: "slug",
     single: "site",
     fields: [
-      f("logo", "Logo", "image", { help: "Upload the original logo (PNG or SVG). Leave empty to show the demo logo." }),
+      f("logo", "Logo", "image", { help: "Leave empty to use the Candle Craftsman logo. Upload a PNG only if you want to replace it." }),
       f("tagline", "Tagline"),
       f("announcement", "Announcement bar", "text", { help: "Leave empty to hide it." }),
       f("shippingFlat", "Flat shipping charge (₹)", "number"),

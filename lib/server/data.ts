@@ -1,4 +1,5 @@
 import "server-only";
+import { inr } from "../format";
 import { connection } from "next/server";
 import type { Catalog, Collection, Coupon, Fragrance, Home, Page, Post, Product, Reel, Review, Settings } from "../types";
 import { PREVIEW } from "../site";
@@ -57,9 +58,21 @@ export async function getReels() {
   await connection();
   return readAll<Reel>("reel").filter((r) => r.published && r.video);
 }
+/** A page, with {email}, {phone}, {address} and {shipping rates} filled in from Store settings. */
 export async function getPage(slug: string) {
   await connection();
-  return readDoc<Page>("page", slug);
+  const page = readDoc<Page>("page", slug);
+  if (!page) return page;
+  const { email, phone, address, shippingFlat: flat, freeShippingOver: over } = readDoc<Settings>("settings", "site")!;
+  const values: Record<string, string> = {
+    "{email}": email,
+    "{phone}": phone,
+    "{address}": address,
+    "{shipping rates}":
+      flat <= 0 ? "Shipping is free on every order." : `Shipping is ${inr(flat)} per order.${over > 0 ? ` It is free when your order comes to ${inr(over)} or more after any discount.` : ""}`,
+  };
+  const fill = (text: string) => text.replace(/\{[a-z ]+\}/g, (token) => values[token] ?? token);
+  return { ...page, sections: page.sections.map((s) => ({ ...s, body: fill(s.body) })) };
 }
 export async function getPosts() {
   await connection();

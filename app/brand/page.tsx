@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Mark, Wordmark } from "@/components/Logo";
 import PrintButton from "@/components/PrintButton";
 import "@/styles/brand.css";
 
@@ -94,9 +93,9 @@ function Sheet({
   );
 }
 
-/* eslint-disable @next/next/no-img-element -- vector brand files need no optimisation */
+/* eslint-disable @next/next/no-img-element -- brand files are already the right size */
 const Art = ({ name, alt, className }: { name: string; alt: string; className?: string }) => (
-  <img src={`/brand/${name}.svg`} alt={alt} className={className} />
+  <img src={`/brand/${name}${name.startsWith("logo") ? ".webp" : ".svg"}`} alt={alt} className={className} />
 );
 
 const Photo = ({ src, alt = "", sizes }: { src: string; alt?: string; sizes: string }) => (
@@ -116,9 +115,7 @@ export default function BrandPage() {
       <section className="sheet sheet--cover">
         <div className="cover__copy">
           <div className="cover__lockup">
-            <Mark className="cover__mark" />
-            <Wordmark className="cover__word" />
-            <span className="label">Demo logo</span>
+            <Art name="logo" alt="Candle Craftsman" />
           </div>
           <h1>
             A Little Flame. <em>A Lasting Feeling.</em>
@@ -174,54 +171,44 @@ export default function BrandPage() {
         </div>
       </Sheet>
 
-      <Sheet no="03" title="The mark · demo">
+      <Sheet no="03" title="The logo">
         <div className="two">
           <figure className="grid-mark">
-            <svg viewBox="0 0 100 94" aria-label="Construction of the demo mark">
-              <g className="guides">
-                <path d="M0 48H100M0 86H100M12 0V94M88 0V94M50 0V94" />
-                <circle cx="50" cy="48" r="38" />
-                <circle cx="50" cy="48" r="20.5" />
-                <circle cx="50" cy="40.5" r="14.5" />
-              </g>
-              <path d="M53 8C53 20.5 64.5 27 64.5 40.5A14.5 14.5 0 0 1 35.5 40.5C35.5 27.5 49.5 22.5 53 8Z" fill="#876039" />
-              <path d="M12 48H29.5C29.5 59.32 38.68 68.5 50 68.5S70.5 59.32 70.5 48H88C88 68.99 70.99 86 50 86S12 68.99 12 48Z" fill="#46301F" />
-            </svg>
+            <Art name="logo-mark" alt="The Candle Craftsman symbol" />
           </figure>
           <div className="stack">
             <p className="big big--small">
-              A flame above an <em>open vessel.</em>
+              One symbol, one name, <em>two colours.</em>
             </p>
+            <p>The original logo is always used exactly as drawn: no redesign, distortion or recolouring.</p>
             <p>
-              <strong>This is a demonstration logo.</strong> It stands in until the original Candle Craftsman logo is
-              supplied. The original is then used exactly as drawn: no redesign, distortion or recolouring.
+              Its colour is #604228. Place it on white, ivory, cream or beige. On a dark
+              ground, use the white version.
             </p>
-            <p>Keep clear space equal to the flame’s width on every side. Smallest size: 20 px on screen, 7 mm in print.</p>
           </div>
         </div>
       </Sheet>
 
-      <Sheet no="04" title="Logo system · demo" tone="cream">
+      <Sheet no="04" title="Logo versions" tone="cream">
         <div className="logos">
           <figure className="logos__wide">
-            <Art name="demo-logo-horizontal-on-light" alt="Horizontal demo logo on a light ground" />
-            <figcaption className="label">Primary · horizontal</figcaption>
-          </figure>
-          <figure className="logos__black">
-            <Art name="demo-logo-stacked-on-dark" alt="Stacked demo logo on a dark ground" />
-            <figcaption className="label">Stacked</figcaption>
-          </figure>
-          <figure className="logos__brown">
-            <Art name="demo-seal-on-dark" alt="Round demo seal" />
-            <figcaption className="label">Seal</figcaption>
+            <Art name="logo" alt="The full Candle Craftsman logo" />
+            <figcaption className="label">Full logo · first choice</figcaption>
           </figure>
           <figure>
-            <Art name="demo-mark-on-light" alt="Demo mark" />
-            <figcaption className="label">Mark</figcaption>
+            <span className="logos__bar">
+              <Art name="logo-mark" alt="" />
+              <Art name="logo-wordmark" alt="Symbol and name side by side" />
+            </span>
+            <figcaption className="label">Side by side · website header</figcaption>
           </figure>
           <figure className="logos__beige">
-            <Art name="demo-logo-horizontal-mono-black" alt="One colour demo logo" />
-            <figcaption className="label">One colour</figcaption>
+            <Art name="logo-mark" alt="The symbol on its own" />
+            <figcaption className="label">Symbol · icons and small spaces</figcaption>
+          </figure>
+          <figure className="logos__black">
+            <Art name="logo-white" alt="The full logo in white" />
+            <figcaption className="label">White · dark grounds</figcaption>
           </figure>
         </div>
       </Sheet>
@@ -238,13 +225,12 @@ export default function BrandPage() {
           ].map(([text, cls]) => (
             <figure key={cls}>
               <div className={cls}>
-                <Art name="demo-logo-horizontal-on-light" alt="" />
+                <Art name="logo" alt="" />
               </div>
               <figcaption className="label">✕ {text}</figcaption>
             </figure>
           ))}
         </div>
-        <p className="footnote">The same rules apply to the original logo once it replaces the demo.</p>
       </Sheet>
 
       <Sheet no="06" title="Colour">
@@ -257,7 +243,7 @@ export default function BrandPage() {
             </li>
           ))}
         </ul>
-        <p className="footnote">Light Bronze #C9A06E is an accent for dark grounds only, as in the app icon.</p>
+        <p className="footnote">Light Bronze #C9A06E is an accent for dark grounds only. The logo has its own brown, #604228.</p>
       </Sheet>
 
       <Sheet no="07" title="Colour balance and legibility" tone="cream">
@@ -301,7 +287,7 @@ export default function BrandPage() {
           <div className="type__row">
             <span className="type__aa">Aa</span>
             <div>
-              <h3>Montserrat Regular</h3>
+              <h3>Instrument Sans Regular</h3>
               <p>Body copy and forms, with generous line spacing.</p>
             </div>
             <p className="type__sample type__sample--sans">Thoughtfully Made. Beautifully Experienced.</p>
@@ -309,7 +295,7 @@ export default function BrandPage() {
           <div className="type__row">
             <span className="type__aa type__aa--semi">Aa</span>
             <div>
-              <h3>Montserrat Semibold</h3>
+              <h3>Instrument Sans Semibold</h3>
               <p>Form labels, quantities and emphasis.</p>
             </div>
             <p className="type__sample type__sample--sans">
@@ -319,7 +305,7 @@ export default function BrandPage() {
           <div className="type__row">
             <span className="type__aa type__aa--medium">Aa</span>
             <div>
-              <h3>Montserrat Medium</h3>
+              <h3>Instrument Sans Medium</h3>
               <p>Buttons and links, in sentence or title case. No spaced capitals.</p>
             </div>
             <div className="type__buttons">
@@ -367,24 +353,18 @@ export default function BrandPage() {
         <div className="pack">
           <figure className="pack__box">
             <div className="box">
-              <Art name="demo-logo-stacked-on-dark" alt="Box front with the demo logo" />
+              <Art name="logo" alt="Box front with the logo" />
               <span className="label">[Product name]</span>
             </div>
-            <figcaption className="label">Box · Earthy Brown</figcaption>
+            <figcaption className="label">Box · Natural Beige</figcaption>
           </figure>
           <figure>
             <Art name="band-label-template" alt="Vessel band template with blank product details" className="pack__band" />
             <figcaption className="label">Vessel band · 140 × 40 mm</figcaption>
-            <Art name="lid-sticker" alt="Round lid sticker with the demo seal" className="pack__lid" />
-            <figcaption className="label">Lid sticker · 60 mm</figcaption>
-          </figure>
-          <figure className="pack__tag">
-            <Art name="hang-tag-care" alt="Hang tag with care instructions awaiting confirmation" />
-            <figcaption className="label">Care tag · 50 × 88 mm</figcaption>
           </figure>
         </div>
         <p className="footnote">
-          Proposed sizes. Confirm the care text and add the legal declarations, safety symbols and warnings your products
+          Proposed sizes. Add the legal declarations, safety symbols and warnings your products
           require before printing.
         </p>
       </Sheet>
@@ -397,10 +377,10 @@ export default function BrandPage() {
           </div>
           <div className="cards">
             <div className="bizcard bizcard--front">
-              <Art name="demo-logo-stacked-on-light" alt="Card front with the demo logo" />
+              <Art name="logo" alt="Card front with the logo" />
             </div>
             <div className="bizcard bizcard--back">
-              <Mark />
+              <Art name="logo-mark-white" alt="" />
               <p className="display">{TAGLINE}</p>
               <p className="label">[Contact email] · [Phone number]</p>
             </div>

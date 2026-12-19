@@ -22,7 +22,7 @@ export default function Footer({ settings, collections }: { settings: Settings; 
     <footer className="footer">
       <div className="wrap footer__grid">
         <div className="footer__brand">
-          <Brand logo={settings.logo} />
+          <Brand logo={settings.logo} variant="footer" />
           <p>{settings.tagline}</p>
           <p className="footer__label">Stay in touch</p>
           <Newsletter id="footer-email" />
@@ -60,9 +60,6 @@ export default function Footer({ settings, collections }: { settings: Settings; 
           ])}
         </nav>
       </div>
-      <p className="wrap footer__word" aria-hidden="true">
-        Candle Craftsman
-      </p>
       <div className="wrap footer__base">
         <p>© {new Date().getFullYear()} Candle Craftsman</p>
         <ul>

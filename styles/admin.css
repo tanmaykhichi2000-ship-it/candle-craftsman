@@ -211,3 +211,6 @@
   background: #000;
   object-fit: cover;
 }
+.admin__login img {
+  margin-bottom: 24px;
+}

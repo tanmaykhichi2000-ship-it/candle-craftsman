@@ -20,7 +20,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
           name: "Candle Craftsman",
           url: absolute("/"),
           slogan: settings.tagline,
-          ...(settings.logo && { logo: absolute(settings.logo) }),
+          logo: absolute(settings.logo || "/brand/logo-square.png"),
           ...(settings.email && !settings.email.startsWith("[") && { email: settings.email }),
           ...(social.length && { sameAs: social }),
         }}

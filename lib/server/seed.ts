@@ -4,6 +4,7 @@
   is information that has not been supplied. Products, prices and stock are DEMO entries.
 */
 import type { Collection, Coupon, Fragrance, Home, Page, Post, Product, Reel, Settings } from "../types";
+import { ARRIVAL, PRIVACY, RETURNS, RETURNS_PAGE, SHIPPING, TERMS } from "./policies";
 
 const un = (id: string) => `https://images.unsplash.com/photo-${id}`;
 const PHOTO = {
@@ -104,6 +105,8 @@ const page = (slug: string, title: string, intro: string, image: string, section
   sections: sections.map(([heading, body]) => ({ heading, body })),
 });
 
+const policy = (slug: string, title: string, p: typeof SHIPPING): Page => ({ slug, title, intro: p.intro, image: "", seoDescription: p.seo, sections: p.sections });
+
 const PAGES: Page[] = [
   page("our-story", "Our Story", "An appreciation for the art of fragrance.", PHOTO.living, [
     ["Why fragrance", "A beautiful fragrance has the power to transform an ordinary moment into something memorable."],
@@ -132,29 +135,13 @@ const PAGES: Page[] = [
     ["Are your candles vegan?", "Yes, our soy candles are vegan."],
     ["How long will a candle burn?", "[Add verified burn times for each size.]"],
     ["How should I care for my candle?", "[Confirm care instructions.] Trim the wick before lighting and never leave a candle unattended."],
-    ["When will my order arrive?", "[Add dispatch and delivery times.]"],
-    ["Can I return an order?", "[Add your returns terms.]"],
+    ["When will my order arrive?", ARRIVAL],
+    ["Can I return an order?", RETURNS],
   ]),
-  page("shipping", "Shipping", "How orders reach you.", "", [
-    ["Delivery areas", "[List the places you deliver to.]"],
-    ["Charges", "Shipping charges are shown at checkout. [Confirm the rates; the current ones are demo values.]"],
-    ["Dispatch and delivery times", "[Add timelines.]"],
-  ]),
-  page("returns", "Returns & refunds", "What to do if something is not right.", "", [
-    ["Eligibility", "[Add what can be returned and within how many days.]"],
-    ["Damaged items", "[Explain how to report damage in transit.]"],
-    ["Refunds", "[Add the method and timeline for refunds.]"],
-  ]),
-  page("privacy", "Privacy policy", "How personal information is handled. This is a placeholder, not legal advice.", "", [
-    ["What we collect", "Account details, delivery details, order history, messages you send and your email address if you subscribe. [Review with a legal adviser.]"],
-    ["How it is used", "[Describe the purposes, retention periods and any third parties.]"],
-    ["Your choices", "[Explain how to access, correct or delete information, and give a contact.]"],
-  ]),
-  page("terms", "Terms of service", "Terms for using this store. This is a placeholder, not legal advice.", "", [
-    ["The business", "[Add the registered name, address and tax details.]"],
-    ["Orders and pricing", "[Add terms on acceptance, pricing and cancellation.]"],
-    ["Liability", "[Add the clauses your adviser recommends, including candle safety.]"],
-  ]),
+  policy("shipping", "Shipping", SHIPPING),
+  policy("returns", "Returns & refunds", RETURNS_PAGE),
+  policy("privacy", "Privacy policy", PRIVACY),
+  policy("terms", "Terms of service", TERMS),
 ];
 
 const post = (slug: string, title: string, excerpt: string, image: string, body: string): Post => ({

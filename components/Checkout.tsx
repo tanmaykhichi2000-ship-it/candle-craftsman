@@ -103,6 +103,10 @@ export default function Checkout({ email }: { email: string }) {
         <button type="submit" form="checkout" className="btn btn--wide" disabled={pending || updating || !quote?.items.length || quote.problems.length > 0}>
           {pending ? "Saving order…" : "Place order"}
         </button>
+        <p className="note">
+          By placing your order you agree to our <Link href="/terms">terms</Link> and <Link href="/returns">returns policy</Link>. Our{" "}
+          <Link href="/privacy">privacy policy</Link> explains how we use your details.
+        </p>
       </aside>
     </div>
   );

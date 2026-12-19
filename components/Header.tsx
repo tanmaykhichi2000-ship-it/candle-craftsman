@@ -46,18 +46,20 @@ export default function Header() {
     lockScroll(menu);
   }, [menu]);
 
+  // an uploaded logo has no white version, so it keeps the solid header
+  const overlay = pathname === "/" && !settings.announcement && !settings.logo;
   const current = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)) || undefined;
 
   return (
     <>
       {settings.announcement && <p className="announce">{settings.announcement}</p>}
-      <header className="header" data-overlay={pathname === "/" && !settings.announcement ? "" : undefined} style={{ viewTransitionName: "site-header" }}>
+      <header className="header" data-overlay={overlay ? "" : undefined} style={{ viewTransitionName: "site-header" }}>
         <div className="header__bar wrap">
           <button type="button" className="iconbtn header__burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenuPath(pathname)}>
             <Icon name="menu" />
           </button>
           <Link href="/" className="header__brand" aria-label="Candle Craftsman, home">
-            <Brand logo={settings.logo} />
+            <Brand logo={settings.logo} variant={overlay ? "overlay" : "bar"} />
           </Link>
           <nav className="header__nav" aria-label="Main">
             <ul>

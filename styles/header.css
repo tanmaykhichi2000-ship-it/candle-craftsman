@@ -21,6 +21,7 @@
   height: var(--header-h);
 }
 .header__brand {
+  position: relative;
   justify-self: start;
 }
 .header__actions {
@@ -51,18 +52,21 @@
 .brandmark {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  white-space: nowrap;
+  gap: 12px;
 }
 .brandmark__mark {
-  width: 26px;
-  color: var(--brown);
+  width: 56px;
+  height: auto;
 }
-.brandmark__name {
-  font-family: var(--f-display), Georgia, serif;
-  font-size: 1.4rem;
-  font-weight: 500;
-  line-height: 1;
+.brandmark__word {
+  width: 180px;
+  height: auto;
+}
+/* the white logo, laid exactly over the brown one; shown only while the header is on the hero photograph */
+.brandmark--over {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 .brandmark--image {
   max-height: 46px;
@@ -116,17 +120,25 @@
     display: none;
   }
   .header__bar {
-    grid-template-columns: 84px minmax(0, 1fr) 84px;
+    grid-template-columns: 40px minmax(0, 1fr) 84px;
     gap: 4px;
   }
-  .header .brandmark {
+  .brandmark {
     gap: 8px;
   }
-  .header .brandmark__mark {
-    width: 20px;
+  .brandmark__mark {
+    width: 40px;
   }
-  .header .brandmark__name {
-    font-size: 1.15rem;
+  .brandmark__word {
+    width: 132px;
+  }
+}
+@media (max-width: 350px) {
+  .brandmark__mark {
+    width: 32px;
+  }
+  .brandmark__word {
+    width: 104px;
   }
 }
 
@@ -136,12 +148,18 @@
   .header[data-overlay] {
     position: fixed;
     inset: 0 0 auto;
+  }
+  .header[data-overlay],
+  .header[data-overlay] .brandmark {
     animation: header-settle linear both;
     animation-timeline: scroll(root);
     animation-range: 40svh 70svh;
   }
-  .header[data-overlay] .brandmark__mark {
-    color: currentColor;
+  .header[data-overlay] .brandmark {
+    animation-name: brand-brown;
+  }
+  .header[data-overlay] .brandmark--over {
+    animation-name: brand-white;
   }
 }
 @keyframes header-settle {
@@ -150,5 +168,15 @@
     border-color: transparent;
     color: var(--ivory);
     backdrop-filter: none;
+  }
+}
+@keyframes brand-brown {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes brand-white {
+  from {
+    opacity: 1;
   }
 }
