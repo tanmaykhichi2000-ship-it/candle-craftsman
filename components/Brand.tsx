@@ -2,8 +2,8 @@
 
 const Bar = ({ white = false }: { white?: boolean }) => (
   <span className={white ? "brandmark brandmark--over" : "brandmark"} aria-hidden={white || undefined}>
-    <img className="brandmark__mark" src={`/brand/logo-mark${white ? "-white" : ""}.webp`} width={352} height={226} alt="" />
-    <img className="brandmark__word" src={`/brand/logo-wordmark${white ? "-white" : ""}.webp`} width={800} height={57} alt={white ? "" : "Candle Craftsman"} />
+    <img className="brandmark__mark" src={`/brand/logo-mark${white ? "-white" : ""}.webp`} width={352} height={225} alt="" />
+    <img className="brandmark__word" src={`/brand/logo-wordmark${white ? "-white" : ""}.webp`} width={800} height={55} alt={white ? "" : "Candle Craftsman"} />
   </span>
 );
 
@@ -14,7 +14,7 @@ const Bar = ({ white = false }: { white?: boolean }) => (
  */
 export default function Brand({ logo, variant = "bar" }: { logo: string; variant?: "bar" | "overlay" | "footer" }) {
   if (logo) return <img className="brandmark brandmark--image" src={logo} alt="Candle Craftsman" />;
-  if (variant === "footer") return <img className="brandmark--full" src="/brand/logo-white.webp" width={800} height={399} alt="Candle Craftsman" />;
+  if (variant === "footer") return <img className="brandmark--full" src="/brand/logo-white.webp" width={800} height={397} alt="Candle Craftsman" />;
   return (
     <>
       <Bar />

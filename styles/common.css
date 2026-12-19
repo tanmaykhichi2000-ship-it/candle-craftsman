@@ -72,17 +72,11 @@
   background: var(--ivory);
   color: var(--black);
 }
-.drawer--left {
-  margin-right: auto;
-}
 .drawer--right {
   margin-left: auto;
 }
 .drawer[open] {
   animation: 0.4s var(--ease) slide-right;
-}
-.drawer--left[open] {
-  animation-name: slide-left;
 }
 .drawer::backdrop,
 .quick::backdrop,
@@ -92,12 +86,6 @@
 @keyframes slide-right {
   from {
     translate: 40px 0;
-    opacity: 0;
-  }
-}
-@keyframes slide-left {
-  from {
-    translate: -40px 0;
     opacity: 0;
   }
 }

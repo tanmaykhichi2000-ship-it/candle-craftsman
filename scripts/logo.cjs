@@ -7,10 +7,10 @@ const sharp = require("sharp");
 const BROWN = "brand-assets/logo/candle-craftsman-logo.webp";
 const WHITE = "brand-assets/logo/candle-craftsman-logo-white.webp";
 const IVORY = "#faf6ef";
-// where the artwork sits inside the 2000 × 2000 originals
-const FULL = { left: 310, top: 632, width: 1382, height: 690 };
-const MARK = { left: 648, top: 632, width: 704, height: 452 };
-const WORD = { left: 310, top: 1224, width: 1382, height: 98 };
+// the exact edges of the artwork inside the 2000 × 2000 originals, so it centres truly
+const FULL = { left: 310, top: 635, width: 1382, height: 686 };
+const MARK = { left: 648, top: 635, width: 704, height: 449 };
+const WORD = { left: 310, top: 1226, width: 1382, height: 95 };
 
 const cut = (area, source = BROWN) => sharp(source).extract(area).toBuffer();
 /** the brown artwork centred on ivory */

@@ -21,6 +21,7 @@
   height: var(--header-h);
 }
 .header__brand {
+  display: flex;
   position: relative;
   justify-self: start;
 }
@@ -50,16 +51,18 @@
   display: none;
 }
 .brandmark {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 .brandmark__mark {
+  flex: none;
   width: 56px;
   height: auto;
 }
 .brandmark__word {
-  width: 180px;
+  flex: none;
+  width: 208px;
   height: auto;
 }
 /* the white logo, laid exactly over the brown one; shown only while the header is on the hero photograph */
@@ -99,17 +102,14 @@
     display: none;
   }
   .header__bar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .header__burger {
     display: inline-grid;
-    margin-left: -10px;
   }
-  .header__brand {
-    justify-self: center;
-  }
+  /* the menu icon lines up with the page edge */
   .header__actions {
-    margin-right: -8px;
+    margin-right: -10px;
   }
 }
 @media (max-width: 560px) {
@@ -120,25 +120,27 @@
     display: none;
   }
   .header__bar {
-    grid-template-columns: 40px minmax(0, 1fr) 84px;
     gap: 4px;
   }
   .brandmark {
-    gap: 8px;
+    gap: 10px;
   }
   .brandmark__mark {
     width: 40px;
   }
   .brandmark__word {
-    width: 132px;
+    width: 144px;
   }
 }
 @media (max-width: 350px) {
+  .brandmark {
+    gap: 8px;
+  }
   .brandmark__mark {
     width: 32px;
   }
   .brandmark__word {
-    width: 104px;
+    width: 112px;
   }
 }
 

@@ -55,9 +55,6 @@ export default function Header() {
       {settings.announcement && <p className="announce">{settings.announcement}</p>}
       <header className="header" data-overlay={overlay ? "" : undefined} style={{ viewTransitionName: "site-header" }}>
         <div className="header__bar wrap">
-          <button type="button" className="iconbtn header__burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenuPath(pathname)}>
-            <Icon name="menu" />
-          </button>
           <Link href="/" className="header__brand" aria-label="Candle Craftsman, home">
             <Brand logo={settings.logo} variant={overlay ? "overlay" : "bar"} />
           </Link>
@@ -91,11 +88,14 @@ export default function Header() {
                 </span>
               )}
             </button>
+            <button type="button" className="iconbtn header__burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenuPath(pathname)}>
+              <Icon name="menu" />
+            </button>
           </div>
         </div>
       </header>
 
-      <dialog ref={drawer} className="drawer drawer--left" aria-label="Menu" onClose={() => setMenuPath(null)} onClick={(e) => e.target === e.currentTarget && setMenuPath(null)}>
+      <dialog ref={drawer} className="drawer drawer--right" aria-label="Menu" onClose={() => setMenuPath(null)} onClick={(e) => e.target === e.currentTarget && setMenuPath(null)}>
         <div className="drawer__panel">
           <div className="drawer__head">
             <Brand logo={settings.logo} />
